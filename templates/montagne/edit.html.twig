@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Montagne{% endblock %}
+
+{% block body %}
+    <h1>Edit Montagne</h1>
+
+    {{ include('montagne/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_montagne_index') }}">back to list</a>
+
+    {{ include('montagne/_delete_form.html.twig') }}
+{% endblock %}

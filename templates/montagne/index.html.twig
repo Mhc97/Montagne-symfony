@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Montagne index{% endblock %}
+
+{% block body %}
+    <h1>Montagne index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for montagne in montagnes %}
+            <tr>
+                <td>{{ montagne.id }}</td>
+                <td>{{ montagne.nom }}</td>
+                <td>
+                    <a href="{{ path('app_montagne_show', {'id': montagne.id}) }}">show</a>
+                    <a href="{{ path('app_montagne_edit', {'id': montagne.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_montagne_new') }}">Create new</a>
+{% endblock %}
